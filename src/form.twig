@@ -1,0 +1,19 @@
+{{ header }}{{ column_left }}
+<div id="content">
+<div class="page-header"><div class="container-fluid">
+<div class="pull-right float-end"><button type="submit" form="form-justonecx" class="btn btn-primary">Save</button> <a href="{{ back }}" class="btn btn-default btn-light">Back</a></div>
+<h1>JustOneCX</h1><p>Consent-gated customer experience for public storefront pages</p></div></div>
+<div class="container-fluid">
+{% if error_warning %}<div class="alert alert-danger" role="alert">{{ error_warning|e }}</div>{% endif %}
+<div class="panel panel-default card"><div class="panel-heading card-header"><strong>Connection and privacy</strong></div>
+<div class="panel-body card-body">
+<p>JustOneCX is disabled by default. Use a public workspace key only. Never enter an API secret. This free connector loads the optional hosted service after explicit visitor consent; some hosted features may require a subscription.</p>
+<form id="form-justonecx" action="{{ save }}" method="post" __AJAX__>
+<div class="form-group mb-3"><label for="jcx-status">Status</label><select name="module_justonecx_status" id="jcx-status" class="form-control form-select"><option value="0" {% if not module_justonecx_status %}selected{% endif %}>Disabled</option><option value="1" {% if module_justonecx_status %}selected{% endif %}>Enabled on approved guest pages</option></select></div>
+<div class="form-group mb-3"><label for="jcx-key">Public workspace key</label><input id="jcx-key" class="form-control" name="module_justonecx_public_key" value="{{ module_justonecx_public_key|e }}" maxlength="35" autocomplete="off" placeholder="pk_…"></div>
+<div class="form-group mb-3"><label for="jcx-host">Exact HTTPS hostname (no protocol or port)</label><input id="jcx-host" class="form-control" name="module_justonecx_allowed_host" value="{{ module_justonecx_allowed_host|e }}" maxlength="253" placeholder="shop.example.com"></div>
+<div class="form-group mb-3"><label for="jcx-paths">Exact public SEO paths, one per line</label><textarea id="jcx-paths" class="form-control" name="module_justonecx_allowed_paths" rows="5" maxlength="10000" placeholder="/">{{ module_justonecx_allowed_paths|e }}</textarea><p class="help-block form-text">Only guest, empty-cart public pages on the default store. No wildcard, query, private/auth, account, cart or checkout routes. Product pages with sensitive forms are blocked.</p></div>
+<div class="form-group mb-3"><label for="jcx-mode">Consent source</label><select id="jcx-mode" name="module_justonecx_mode" class="form-control form-select"><option value="manual" {% if module_justonecx_mode == 'manual' %}selected{% endif %}>Visitor choice (only without another CMP)</option><option value="cmp" {% if module_justonecx_mode == 'cmp' %}selected{% endif %}>Existing CMP bridge (deny by default)</option></select></div>
+<p>Do not cache eligible page HTML across visitor sessions. Use full-page navigation and no other JustOneCX install. The connector stops before shopping forms and cart interactions; any private dynamic view requires the pre-navigation hook. Read the bundled README before enabling.</p>
+<button type="submit" class="btn btn-primary">Save settings</button>
+</form></div></div></div></div>{{ footer }}

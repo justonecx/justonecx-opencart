@@ -1,0 +1,24 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+.jcx-opencart-control {
+ position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:2147483646;
+ border:1px solid #334155;border-radius:999px;background:#fff;color:#24354b;
+ font:600 12px/1.2 system-ui,sans-serif;padding:10px 15px;min-height:44px;max-width:calc(100% - 24px);cursor:pointer;
+ box-shadow:0 2px 10px #0f172a15;text-align:center;
+}
+.jcx-opencart-dialog {
+ color:#18243b;background:#fff;border:1px solid #dce4ee;border-radius:20px;padding:30px;
+ font:400 15px/1.5 system-ui,sans-serif;max-width:min(460px,calc(100% - 28px));
+ max-height:calc(100% - 24px);box-sizing:border-box;box-shadow:0 20px 70px #0f172a35;
+}
+.jcx-opencart-dialog::backdrop {background:#0f172a66}
+.jcx-opencart-dialog h2 {font:700 23px/1.25 system-ui,sans-serif;color:inherit;margin:16px 0 10px}
+.jcx-opencart-dialog p {margin:0 0 16px;color:inherit}
+.jcx-opencart-status {padding:12px;background:#f1f5f9;border-radius:9px;font-size:13px}
+.jcx-opencart-actions {display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.jcx-opencart-dialog button {font:600 14px/1.25 system-ui,sans-serif;min-height:44px;cursor:pointer;border-radius:9px;padding:10px 13px;border:1px solid #24354b}
+.jcx-opencart-deny,.jcx-opencart-close {background:#fff;color:#24354b}
+.jcx-opencart-allow {background:#24354b;color:#fff}
+.jcx-opencart-dialog button:disabled {opacity:.55;cursor:not-allowed}
+.jcx-opencart-close {float:right}
+.jcx-opencart-control:focus-visible,.jcx-opencart-dialog button:focus-visible{outline:3px solid #1678ce;outline-offset:3px}
+@media(max-width:420px){.jcx-opencart-dialog{padding:20px}.jcx-opencart-actions{flex-direction:column}.jcx-opencart-actions button{width:100%}}
